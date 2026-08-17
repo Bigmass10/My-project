@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    body{
+      background-color: gold;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container{
+      width: 300px;
+      height: 443px;
+      margin-top: 90px;
+      background-color: rgba(0, 0, 0, 0.885);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .title-c{
+      text-align: center;
+      color: white;
+      font-size: 25px;
+      font-weight: bolder;
+      margin-top: 15px;
+      margin-bottom: 8px;
+    }
+    input{
+      margin: 14px;
+      padding-top: 30px;
+      padding-bottom: 50px;
+      padding-left: 50px;
+      padding-right: 50px;
+      margin-bottom: 0;
+    }
+
+    button{
+      border: none;
+      border-radius: 100px;
+      margin-top: 10px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+      padding-left: 28px;
+      padding-right: 28px;
+      transition: 0.15s;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    button:active{
+      opacity: 0.8;
+    }
+    .buttons{
+      margin-left: 20px;
+      margin-top: 2px;
+
+      @media screen {
+        width: 600px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="title-c">Calculator</p>
+    <input type="text" id="display" readonly>
+    <br>
+    <div class="buttons">
+    <button onclick="insertNumber(7)">7</button>
+    <button onclick="insertNumber(8)">8</button>
+    <button onclick="insertNumber(9)">9</button>
+    <button onclick="insertOperator('*')">*</button>
+    <br>
+    <button onclick="insertNumber(4)">4</button>
+    <button onclick="insertNumber(5)">5</button>
+    <button onclick="insertNumber(6)">6</button>
+    <button onclick="insertOperator('-')">-</button>
+    <br>
+    <button onclick="insertNumber(1)">1</button>
+    <button onclick="insertNumber(2)">2</button>
+    <button onclick="insertNumber(3)">3</button>
+    <button onclick="insertOperator('+')">+</button>
+    <br>
+    <button onclick="deleteLast()">D</button>
+    <button onclick="insertNumber(0)">0</button>
+    <button onclick="insertChar('.')">.</button>
+    <button onclick="calculate()">=</button>
+    <br>
+    </div>
+  </div>
+
+  <script>
+    function insertNumber(number){
+      document.getElementById("display").value += number;
+
+    }
+    function insertChar(character){
+      document.getElementById("display").value += character;
+
+    }
+    function insertOperator(operator){
+      document.getElementById("display").value += operator;
+
+    }
+    function calculate(){
+      let expression = 
+      document.getElementById("display").value;
+      let result = eval(expression);
+      document.getElementById("display").value = result;
+    }
+
+    function deleteLast(){
+      let display = 
+      document.getElementById("display");
+      
+      display.value = 
+      display.value.slice(0, -1);
+    }
+  </script>
+</body>
+</html>
